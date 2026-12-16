@@ -1,0 +1,100 @@
+# WebNet0 writeup
+
+<img src="./assets/00.png" alt="Problem" width="70%">
+
+Đây là 3 phiên giao tiếp giữa hai ip 128.237.140.23 và 172.31.32.220, sử dụng giao thức TCP bọc payload TLS protocol (TLS chạy trên nền TCP)
+
+<img src="./assets/01.png" alt="Problem" width="70%">
+
+Phiên 1 (packet 1 > Follow > TCP Stream)
+
+<img src="./assets/02.png" alt="Problem" width="70%">
+
+Phiên 2 (packet 3 > Follow > TCP Stream)
+
+<img src="./assets/03.png" alt="Problem" width="70%">
+
+Phiên 3 (packet 17 > Follow > TCP Stream)
+
+<img src="./assets/04.png" alt="Problem" width="70%">
+
+Ở mỗi phiên:
+
+- TCP thiết lập kết nối bằng quá trình bắt tay 3 bước. Sau đó có thể bắt đầu gửi payload
+- Hai ip tiếp tục thiết lập kết nối TLS (các bản ghi TLS được vận chuyển bằng TCP). Mỗi gói tin mang TLS record đều được bên nhận phải hồi lại (cờ ACK)
+- TLS:
+  - Bắt tay TLS (chọn cipher suite, check danh tính server, tạo khóa chung)
+  - Bắt đầu gửi dữ liệu được mã hóa
+
+Xác định thuật toán phiên sử dụng: RSA để trao đổi khóa, AES-256-GCM mã hóa dữ liệu, SHA-384 kiểm tra tính toán vẹn của dữ liệu
+
+<img src="./assets/05.png" alt="Problem" width="70%">
+
+Đề bài cung cấp một key (dạng PEM), khả năng là private key RSA của server để giải mã khóa AES. Lí do: trong quá trình TLS handshake, server gửi public key cho client đóng gói Pre-Key-Master, sau đó cả hai dùng nó để tính ra AES key, rõ ràng chỉ server giữ private key
+
+```bash
+cat picopico.key
+```
+
+```text
+-----BEGIN PRIVATE KEY-----
+MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCwKlFPNKjseJF5
+puCJU5x38XcT1eQge5zOKNahAlYudvGVOEs61TnIgvcER4ko8i3OCwak2/atcGk3
+oz9jFKep7XFEYNP31IwwD9j/YazlKy4DRLGObOyIZUU1f2WRA7Uhf0POQXsDT1oU
+X32jMKZkQSSDW4MRZd9trJYdO2TrcEPMsBiZQlFlvgnNwl3QlawozTHLAJKI36j1
+cPwSMMeNca1e0Zi1s7R5IxfhpNXOBF0FmxiWvmeOHbaspyHg8UEmGBrkd4k4wXSK
+GQvrc8QjycP4ScEdquxJiYnDT8iEbAq70/7f/5NIN1DE9YoGJqKYjTS9nRPB4Yvj
+JN/SJnhvAgMBAAECggEACCnd3LrG/TZVH3sROqvqO1CwQPYPfUXdLVyNHab7EWon
+pc+XBOHurJENG2CpRYF7h+nQ5ADhfIYSCicBf/jsEB7VueJ20CxEVtHVL3h6R6Bp
+oHMle0Em8OcofuMpdL/kO+om3T8BkVSzCvCl5NMTUuAF7iRmfX7oDLALwM0IzzQv
+2un+2UmT15rgAZfl3IL1PGvJhbhLxfeeyPE9MBy1SqBjQ9rNFn8sQv959J6BHz4b
+EpK//ErtNP2yh7oiVBBgKEQ1gEuOjQC/4oxoqCFfZaf9XNRCxB/zY1nUprvJyz09
+NMQWNF2EmvmBVGfoTxmuut5N0GbVr2UyHxWMKm2sOQKBgQDpb2+AWgWlGtetuLKJ
+fJs8dnd6LhnafbKCOXMOT68qMBRoTpBtVTLRVSNvWCm8m4TTEazX4+ZA+bJFwUFw
+aATDmHcr6lMI3tNKrcsnY2F7o5I4z6mwuRuSeszq/ndxZqCzwCu4nKixh3cznp7j
+JiElNG0d8Lu5eQgmVAK1AhWXfQKBgQDBMa9ga7VJUP4pzcHnWAoi34OpfjvQYeGl
+IKL3AKO4OedaHdH9qid41PQHnL7O3xzN669SkLZ5s0d88A/LFLk4oZNMKdkSTQIQ
++AMbXH01HGFvnCOuPg/FbNp1wS7zJEg5u5HFQWyMPNJLr/hZ6g2Yp+UGpAcGTwM/
+RCPVAPhLWwKBgQDAB0OaOnPaVjKGXiHAqBirrGiswa/S5QQrzEaxxys5cUPYaoi0
+6BldysPTnJr45JZna2rcTkXjvYTBjTDf3zHMFWgzYBfefC8kh8NPK5nNs8ldorbd
+AemEnjBkP+DSELKyK6vLulOrdtzAQgRCp+MsT+xTbO2ArefeX826SXSpoQKBgC2v
+nDOHBQXje1dTawlUToFUrgQE8AwlOYEdKKyUoCLOvqEW8DO2a0MtyM+MB6tQI7Wm
+iH1T73L0LHGlK3bw3aRAwV5/fu/O+jAdFk8AHjPTFE+acu2fi4c6aKb0GjAxYksU
+yjIFeK/pKinv4SESMkjpW0WowGiDgtcRPBAA/LaFAoGAfEM1rfM0v3UmB7PS6u0m
+P3ckP2CFCdaryXPfC52GBcJ3Q46YpsQvLTVotM+teHvTjNw2jwwZxIl4NenGSEj3
+KDhQoOiQC9BrDD+DB4I9+T9nxT3g7R6MrgITghB4We7TVhL/PljnJTyDqpjNA4kY
+TveAJPv6Xq1ERt5PUtX3BqQ=
+-----END PRIVATE KEY-----
+```
+
+Thiết lập rsa keys list (chứa private key của server) cho TLS để giải mã dữ liệu
+
+```text
+edit > preferences > protocols > tls, bấm edit ở mục rsa keys list
+```
+
+<img src="./assets/06.png" alt="Problem" width="70%">
+
+Quay về packet, tìm thấy cờ
+
+<img src="./assets/07.png" alt="Problem" width="70%">
+
+Cờ
+
+```text
+Pico-Flag: academy{nongshim.shrimp.crackers}
+```
+
+# Tham khảo
+
+TCP
+
+```text
+https://www.geeksforgeeks.org/computer-networks/tcp-3-way-handshake-process/
+```
+
+TLS
+
+```text
+https://www.ibm.com/docs/en/sdk-java-technology/8?topic=handshake-tls-12-protocol
+```
