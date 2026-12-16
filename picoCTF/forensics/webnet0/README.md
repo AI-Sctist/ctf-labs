@@ -21,7 +21,7 @@ Phiên 3 (packet 17 > Follow > TCP Stream)
 Ở mỗi phiên:
 
 - TCP thiết lập kết nối bằng quá trình bắt tay 3 bước. Sau đó có thể bắt đầu gửi payload
-- Hai ip tiếp tục thiết lập kết nối TLS (các bản ghi TLS được vận chuyển bằng TCP). Mỗi gói tin mang TLS record đều được bên nhận phải hồi lại (cờ ACK)
+- Hai ip tiếp tục thiết lập kết nối TLS (các bản ghi TLS được vận chuyển bằng TCP). Mỗi gói tin mang TLS record đều được bên nhận phản hồi lại (cờ ACK)
 - TLS:
   - Bắt tay TLS (chọn cipher suite, check danh tính server, tạo khóa chung)
   - Bắt đầu gửi dữ liệu được mã hóa
@@ -75,7 +75,7 @@ edit > preferences > protocols > tls, bấm edit ở mục rsa keys list
 
 <img src="./assets/06.png" alt="Problem" width="70%">
 
-Quay về packet xem dữ liệu đã mã hóa (là các gói HTTP mới xuất hiện)
+Quay về packet xem dữ liệu đã giải mã (là các gói HTTP mới xuất hiện)
 
 <img src="./assets/07.png" alt="Problem" width="70%">
 
