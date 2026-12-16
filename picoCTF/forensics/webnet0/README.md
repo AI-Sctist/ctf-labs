@@ -4,6 +4,14 @@
 
 Đây là 3 phiên giao tiếp giữa hai ip 128.237.140.23 và 172.31.32.220, sử dụng giao thức TCP bọc payload TLS protocol (TLS chạy trên nền TCP)
 
+Ở mỗi phiên:
+
+- TCP thiết lập kết nối bằng quá trình bắt tay 3 bước. Sau đó có thể bắt đầu gửi payload
+- Hai ip tiếp tục thiết lập kết nối TLS (các bản ghi TLS được vận chuyển bằng TCP). Mỗi gói tin mang TLS record đều được bên nhận phản hồi lại (cờ ACK)
+- TLS:
+  - Bắt tay TLS (chọn cipher suite, check danh tính server, tạo khóa chung)
+  - Bắt đầu gửi dữ liệu được mã hóa
+
 <img src="./assets/01.png" alt="Problem" width="70%">
 
 Phiên 1 (packet 1 > Follow > TCP Stream)
@@ -18,15 +26,7 @@ Phiên 3 (packet 17 > Follow > TCP Stream)
 
 <img src="./assets/04.png" alt="Problem" width="70%">
 
-Ở mỗi phiên:
-
-- TCP thiết lập kết nối bằng quá trình bắt tay 3 bước. Sau đó có thể bắt đầu gửi payload
-- Hai ip tiếp tục thiết lập kết nối TLS (các bản ghi TLS được vận chuyển bằng TCP). Mỗi gói tin mang TLS record đều được bên nhận phản hồi lại (cờ ACK)
-- TLS:
-  - Bắt tay TLS (chọn cipher suite, check danh tính server, tạo khóa chung)
-  - Bắt đầu gửi dữ liệu được mã hóa
-
-Xác định thuật toán phiên sử dụng: RSA để trao đổi khóa, AES-256-GCM mã hóa dữ liệu, SHA-384 kiểm tra tính toàn vẹn của dữ liệu
+Xác định thuật toán phiên sử dụng: (RSA: trao đổi khóa, AES-256-GCM: mã hóa dữ liệu, SHA-384: kiểm tra tính toàn vẹn của dữ liệu)
 
 <img src="./assets/05.png" alt="Problem" width="70%">
 
