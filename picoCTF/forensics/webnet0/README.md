@@ -26,11 +26,11 @@ Phiên 3 (packet 17 > Follow > TCP Stream)
   - Bắt tay TLS (chọn cipher suite, check danh tính server, tạo khóa chung)
   - Bắt đầu gửi dữ liệu được mã hóa
 
-Xác định thuật toán phiên sử dụng: RSA để trao đổi khóa, AES-256-GCM mã hóa dữ liệu, SHA-384 kiểm tra tính toán vẹn của dữ liệu
+Xác định thuật toán phiên sử dụng: RSA để trao đổi khóa, AES-256-GCM mã hóa dữ liệu, SHA-384 kiểm tra tính toàn vẹn của dữ liệu
 
 <img src="./assets/05.png" alt="Problem" width="70%">
 
-Đề bài cung cấp một key (dạng PEM), khả năng là private key RSA của server để giải mã khóa AES. Lí do: trong quá trình TLS handshake, server gửi public key cho client đóng gói Pre-Key-Master, sau đó cả hai dùng nó để tính ra AES key, rõ ràng chỉ server giữ private key
+Đề bài cung cấp một key (dạng PEM), khả năng là private key RSA của server để giải mã khóa AES. Lí do: trong quá trình TLS handshake, server gửi public key cho client đóng gói Pre-Master Secret, sau đó kết hợp với Client Random và Server Random để sinh ra Master Secret, rồi mới ra Session Keys, rõ ràng chỉ server giữ private key
 
 ```bash
 cat picopico.key
@@ -75,9 +75,13 @@ edit > preferences > protocols > tls, bấm edit ở mục rsa keys list
 
 <img src="./assets/06.png" alt="Problem" width="70%">
 
-Quay về packet, tìm thấy cờ
+Quay về packet xem dữ liệu đã mã hóa (là các gói HTTP mới xuất hiện)
 
 <img src="./assets/07.png" alt="Problem" width="70%">
+
+Có ba phiên giao tiếp, bấm vào từng gói HTTP > Follow > HTTP Stream
+
+<img src="./assets/08.png" alt="Problem" width="70%">
 
 Cờ
 
