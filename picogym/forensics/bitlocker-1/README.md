@@ -1,6 +1,6 @@
 # Bitlocker-1 writeup
 
-![01](./assets/01.png)
+<img src="./assets/00.png" alt="Problem" width="70%">
 
 Đề bài nói rằng Jacky đặt mật khẩu đơn giản, gần như chắc chắn phải bruteforce mật khẩu
 
@@ -21,7 +21,7 @@ xxd bitlocker-1.dd | head
 00000010: 0000 0000 00f8 0000 3500 ff00 0068 6607  ........?.....k.
 00000020: 0000 0000 e01f 0000 0000 0000 0000 0000  ................
 00000030: 0100 0600 0000 0000 0000 0000 0000 0000  ................
-00000040: 8000 2900 0000 004e 4f20 4e41 4d45 2020  ..)....NO NAME  
+00000040: 8000 2900 0000 004e 4f20 4e41 4d45 2020  ..)....NO NAME
 00000050: 2020 4641 5433 3220 2020 33c9 8ed1 bcf4    FAT32   3.....
 00000060: 7b8e c18e d9bd 007c a0fb 7db4 7d8b f0ac  {.......|..}.}...
 00000070: 9840 740c 4874 0eb4 0ebb 0700 cd10 ebef  .@t.Ht..........
@@ -45,7 +45,7 @@ Version 2 tức là từ window 7 trở đi (version 1 là của vista)
 
 Dựa vào tài liệu nghiên cứu kĩ thuật, cấu trúc của bitlocker chứa các VMK (Volume master key) được mã hóa bằng AES-CCM. Bitlocker lấy hash của userpasswd, recovery key, v.v để làm key giải mã
 
-[libbde/documentation/BitLocker Drive Encryption (BDE) format.asciidoc at main · libyal/libbde](https://github.com/libyal/libbde/blob/main/documentation/BitLocker%20Drive%20Encryption%20\(BDE\)%20format.asciidoc)
+[libbde/documentation/BitLocker Drive Encryption (BDE) format.asciidoc at main · libyal/libbde](<https://github.com/libyal/libbde/blob/main/documentation/BitLocker%20Drive%20Encryption%20(BDE)%20format.asciidoc>)
 
 Thực hiện trích xuất key VMK bọc bằng userpassword
 
