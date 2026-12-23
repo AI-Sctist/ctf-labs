@@ -1,0 +1,37 @@
+# Week 2 Forensics activity
+
+## Bitlocker-1:
+
+https://github.com/AI-Sctist/ctf-labs/tree/main/picoCTF/forensics/bitlocker-1
+
+## Bitlocker-2:
+
+https://github.com/AI-Sctist/ctf-labs/tree/main/picoCTF/forensics/bitlocker-2
+
+## Investigative Reversing 0:
+
+https://github.com/AI-Sctist/ctf-labs/tree/main/picoCTF/forensics/investigative-reversing-0
+
+## Investigative Reversing 1:
+
+https://github.com/AI-Sctist/ctf-labs/tree/main/picoCTF/forensics/investigative-reversing-1
+
+## m00nwalk2:
+
+https://github.com/AI-Sctist/ctf-labs/tree/main/picoCTF/forensics/m00nwalk2
+
+## Rogue Tower:
+
+https://github.com/AI-Sctist/ctf-labs/tree/main/picoCTF/forensics/rogue-tower
+
+## Torrent Analyze:
+
+https://github.com/AI-Sctist/ctf-labs/tree/main/picoCTF/forensics/torrent-analyze
+
+## WebNet0:
+
+https://github.com/AI-Sctist/ctf-labs/tree/main/picoCTF/forensics/webnet0
+
+## WebNet1:
+
+https://github.com/AI-Sctist/ctf-labs/tree/main/picoCTF/forensics/webnet1
