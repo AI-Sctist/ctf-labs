@@ -1,3 +1,19 @@
+# Week 3 Forensics activity
+
+## Investigative Reversing 2:
+
+https://github.com/AI-Sctist/ctf-labs/tree/main/picoCTF/forensics/investigative-reversing-2
+
+## Investigative Reversing 3:
+
+https://github.com/AI-Sctist/ctf-labs/tree/main/picoCTF/forensics/investigative-reversing-3
+
+## Investigative Reversing 4:
+
+https://github.com/AI-Sctist/ctf-labs/tree/main/picoCTF/forensics/investigative-reversing-4
+
+---
+
 # Week 2 Forensics activity
 
 ## Bitlocker-1:
