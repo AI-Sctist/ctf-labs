@@ -2,11 +2,15 @@
 
 <img src="./assets/00.png" alt="Problem" width="70%">
 
+---
+
 Bản này tương tự các bản trước, và một chút thay đổi
 
 Đầu tiên, số header bytes copy thay đổi thành 0x2d3 bytes
 
 <img src="./assets/01.png" alt="Problem" width="70%">
+
+---
 
 Số ký tự của flag vẫn là 50, nhưng bây giờ chỉ số local_74 từ 0 tới 99, và ở những chỉ số chẵn mới là giá trị thật của flag, chỉ số lẻ chỉ là byte của original.bmp.
 
@@ -46,6 +50,8 @@ for (local_74 = 0; (int)local_74 < 100; local_74 = local_74 + 1) {
   }
 }
 ```
+
+---
 
 Thuật toán đảo ngược triển khai như sau:
 

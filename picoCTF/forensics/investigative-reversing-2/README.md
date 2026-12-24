@@ -2,17 +2,25 @@
 
 <img src="./assets/00.png" alt="Problem" width="70%">
 
+---
+
 Đọc lướt phần đầu, ánh xạ nhanh giữa các phần code C decompiler và raw Assembly code
 
 <img src="./assets/01.png" alt="Problem" width="70%">
+
+---
 
 Phần này lặp 2000 lần: lấy 1 byte từ original.bmp nối byte đó vào đuôi encoded.bmp (thông qua offset local_7e). Hàm fread trả về 4 byte là số lượng object đọc thành công, lưu vào offset local_7c tới local_79. Kết quả: copy 2000 bytes đầu từ original.bmp sang encoded.bmp
 
 <img src="./assets/02.png" alt="Problem" width="70%">
 
+---
+
 Phần này lưu 50 bytes từ flag.txt vào offset local_48 tới local_17, và kiểm tra có đọc thành công không
 
 <img src="./assets/03.png" alt="Problem" width="70%">
+
+---
 
 Phần này duyệt qua 50 bytes của flag, mỗi byte thì lặp lại 8 lần việc: lấy kết quả từ codedChar rồi fputc vào encoded.bmp, đồng thời đọc một byte từ original.bmp. Hướng đi tiếp theo: phân tích hàm codedChar để viết toán đảo ngược
 
@@ -29,6 +37,8 @@ for (local_74 = 0; local_74 < 0x32; local_74 = local_74 + 1) {
 ```
 
 <img src="./assets/04.png" alt="Problem" width="70%">
+
+---
 
 Hàm codedChar nhận các tham số:
 
@@ -65,9 +75,13 @@ byte codedChar(int param_1, byte param_2, byte param_3)
 
 <img src="./assets/05.png" alt="Problem" width="70%">
 
+---
+
 Phần này là copy các byte cuối cùng của original.bmp sang encoded.bmp
 
 <img src="./assets/06.png" alt="Problem" width="70%">
+
+---
 
 Thuật toán đảo ngược triển khai như sau:
 
