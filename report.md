@@ -16,6 +16,10 @@ https://github.com/AI-Sctist/ctf-labs/tree/main/picoCTF/forensics/investigative-
 
 https://github.com/AI-Sctist/ctf-labs/tree/main/picoCTF/forensics/invisible-words
 
+## Very very very hidden
+
+https://github.com/AI-Sctist/ctf-labs/tree/main/picoCTF/forensics/very-very-very-hidden
+
 ---
 
 # Week 2 Forensics activity
