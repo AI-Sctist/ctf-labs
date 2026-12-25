@@ -12,6 +12,10 @@ https://github.com/AI-Sctist/ctf-labs/tree/main/picoCTF/forensics/investigative-
 
 https://github.com/AI-Sctist/ctf-labs/tree/main/picoCTF/forensics/investigative-reversing-4
 
+## Invisible WORDs:
+
+https://github.com/AI-Sctist/ctf-labs/tree/main/picoCTF/forensics/invisible-words
+
 ---
 
 # Week 2 Forensics activity
