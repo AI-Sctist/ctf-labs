@@ -20,6 +20,10 @@ https://github.com/AI-Sctist/ctf-labs/tree/main/picoCTF/forensics/invisible-word
 
 https://github.com/AI-Sctist/ctf-labs/tree/main/picoCTF/forensics/very-very-very-hidden
 
+## SideChannel
+
+https://github.com/AI-Sctist/ctf-labs/tree/main/picoCTF/forensics/side-channel
+
 ---
 
 # Week 2 Forensics activity
