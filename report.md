@@ -24,6 +24,10 @@ https://github.com/AI-Sctist/ctf-labs/tree/main/picoCTF/forensics/very-very-very
 
 https://github.com/AI-Sctist/ctf-labs/tree/main/picoCTF/forensics/side-channel
 
+## scrambled-bytes
+
+https://github.com/AI-Sctist/ctf-labs/tree/main/picoCTF/forensics/scrambled-bytes
+
 ---
 
 # Week 2 Forensics activity
