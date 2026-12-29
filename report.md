@@ -1,3 +1,19 @@
+# Week 4 Forensics activity
+
+## Surfing The Wave:
+
+https://github.com/AI-Sctist/ctf-labs/tree/main/picoCTF/forensics/surfing-the-waves
+
+## UnforgottenBits
+
+https://github.com/AI-Sctist/ctf-labs/tree/main/picoCTF/forensics/unforgotten-bits
+
+## B1g_Mac writeup
+
+https://github.com/AI-Sctist/ctf-labs/tree/main/picoCTF/forensics/b1g-mac
+
+---
+
 # Week 3 Forensics activity
 
 ## Investigative Reversing 2:
