@@ -28,9 +28,15 @@ xxd investigative-reversing-3-mystery1.png | tail -n 3
 0001e870: 4260 8263 616d 3074 6861 5f              B`.cam0tha_
 ```
 
-Lưu ý, code C chỉ là pseudocode do Ghidra dựng để dev đoán ý đồ code assembly dễ hơn, phải kết hợp đối chiếu với mã Assembly gốc để kiểm chứng. Ghidra hiển thị local_N thay cho [RSP + -0xN] (offset -0xN theo mốc RSP)
+---
 
-Do header hàm có PUSH RBP nên tốn 8 byte stack cho RBP, vậy offset theo RBP sẽ ít hơn 8 byte so với tên local_N, tức là local_N = [RBP + -(0xN - 0x08)]. Lưu ý: vị trí tương đối giữa các offset vẫn giữ nguyên
+Decompile chỉ là pseudocode để tham khảo, luôn phải kiểm chứng với Listing/Assembly.
+
+local_N là tên biến do Ghidra đặt dựa trên độ lệch âm tính từ frame base nội bộ của hàm, không đồng nhất với [RSP - 0xN].
+
+Muốn biết địa chỉ thật, hãy đọc trực tiếp toán hạng [RSP/ESP + offset] hoặc [RBP/EBP - offset] tại đúng điểm lệnh đó và kiểm tra Stack Frame của hàm
+
+---
 
 Đoạn này LEA addr của DAT_00102008 (chứa string 'r') vào thanh RSI, LEA addr của s_flag.txt_0010200a (chứa string 'flag.txt') vào thanh RDI. Hàm fopen mặc định nhận 2 tham số là thanh RDI là địa chỉ chứa tên file, RSI là địa chỉ chứa mode, ghi (RETURN) địa chỉ file vào thanh RAX. Sau đó MOV dữ liệu từ thanh RAX vào local_58
 
