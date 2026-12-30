@@ -12,6 +12,10 @@ https://github.com/AI-Sctist/ctf-labs/tree/main/picoCTF/forensics/unforgotten-bi
 
 https://github.com/AI-Sctist/ctf-labs/tree/main/picoCTF/forensics/b1g-mac
 
+## investigation_encoded_1
+
+https://github.com/AI-Sctist/ctf-labs/tree/main/picoCTF/forensics/investigation-encoded-1
+
 ---
 
 # Week 3 Forensics activity
