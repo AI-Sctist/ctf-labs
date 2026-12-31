@@ -118,3 +118,7 @@ if __name__ == "__main__":
 ```
 
 Flag (nộp nguyên dạng): `t1m3f1i3500000000000fec69451`
+
+---
+
+Về hàm `login()`, nhiều khả năng là rabbit hole/dead code: dù có XREF tĩnh nhưng không có lời gọi nào nằm trên luồng thực thi chính từ main, và thân hàm cũng không chứa logic xử lý/kiểm tra `flag`
