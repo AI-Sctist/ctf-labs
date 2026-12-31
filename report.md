@@ -16,6 +16,10 @@ https://github.com/AI-Sctist/ctf-labs/tree/main/picoCTF/forensics/b1g-mac
 
 https://github.com/AI-Sctist/ctf-labs/tree/main/picoCTF/forensics/investigation-encoded-1
 
+## investigation_encoded_2
+
+https://github.com/AI-Sctist/ctf-labs/tree/main/picoCTF/forensics/investigation-encoded-2
+
 ---
 
 # Week 3 Forensics activity
